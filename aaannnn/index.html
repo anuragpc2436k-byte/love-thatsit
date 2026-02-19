@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+    text-align: center;
+}
+
+.page {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.yes-btn {
+    background: #ff4da6;
+    color: white;
+}
+
+.no-btn {
+    background: #444;
+    color: white;
+}
+
+.back-btn {
+    background: #ff4da6;
+    color: white;
+}
+
+#lovePage img {
+    width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #ff00ff, 0 0 80px #ff0080;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 20px #ff00ff; }
+    to { box-shadow: 0 0 60px #ff0080; }
+}
+
+.love-text {
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+.small {
+    font-size: 18px;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4da6;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-600px);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="mainPage" class="page active">
+    <h1>ARE YOU ANGY ANGY ON ME?</h1>
+    <button class="yes-btn" id="yesBtn">YES..</button>
+    <button class="no-btn" onclick="goNo()">NO</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="noPage" class="page">
+    <h1>BHAK! IK YOU'RE MAD</h1>
+    <button class="back-btn" onclick="goBack()">CLICK HERE TO GO BACK AND YOU HAVE NO OTHER OPTIONS</button>
+</div>
+
+<!-- FINAL LOVE PAGE -->
+<div id="lovePage" class="page">
+    <img src="WIN_20260220_00_59_04_Pro.jpg" alt="Kiss Pic">
+    <div class="love-text">
+        I LOVE YOU SO MUCH BABE..<span class="small">*seeking forgiveness*</span>
+    </div>
+</div>
+
+<script>
+let clickCount = 0;
+let runawayMode = false;
+
+function goNo() {
+    document.getElementById("mainPage").classList.remove("active");
+    document.getElementById("noPage").classList.add("active");
+}
+
+function goBack() {
+    document.getElementById("noPage").classList.remove("active");
+    document.getElementById("mainPage").classList.add("active");
+
+    // Remove NO button permanently
+    document.querySelector(".no-btn").style.display = "none";
+}
+
+const yesBtn = document.getElementById("yesBtn");
+
+yesBtn.addEventListener("click", function() {
+
+    if (!runawayMode) {
+        runawayMode = true;
+    }
+
+    clickCount++;
+
+    if (clickCount < 7) {
+        // Zig-zag random movement
+        yesBtn.style.position = "absolute";
+        yesBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        yesBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+    } else {
+        showLove();
+    }
+});
+
+function showLove() {
+    document.getElementById("mainPage").classList.remove("active");
+    document.getElementById("lovePage").classList.add("active");
+    createHearts();
+}
+
+function createHearts() {
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.bottom = "0px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 4000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
